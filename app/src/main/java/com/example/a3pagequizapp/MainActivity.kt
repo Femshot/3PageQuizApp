@@ -15,7 +15,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.a3pagequizapp.ui.theme.HomeScreen
 import com.example.a3pagequizapp.ui.theme._3PageQuizAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -25,10 +24,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             _3PageQuizAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-//                    AppNavigation(
-//                        modifier = Modifier.padding(innerPadding)
-//                    )
-                    HomeScreen(Modifier.padding(innerPadding))
+                    AppNavigation(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+//                    TaskListStartScreen(Modifier.padding(innerPadding))
                 }
             }
         }
@@ -38,6 +37,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
     val navController: NavHostController = rememberNavController()
+
 
     NavHost(navController, "start") {
         composable(route = "start") {
@@ -61,6 +61,8 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             )
         ) {
             val answer = it.arguments?.getString("answer")
+
+
             ResultScreen(modifier, answer.toString()) {
                 navController.navigate("quiz") {
                     popUpTo("quiz") { /*inclusive = true*/ }
